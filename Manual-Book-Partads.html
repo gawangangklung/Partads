@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manual Book Partads — Panduan Pengguna</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --navy: #0b1b33;
+            --navy-soft: #172a43;
+            --gold: #c9a64a;
+            --gold-light: #f0d47f;
+            --ink: #1d2b3c;
+            --muted: #536273;
+            --line: #d7dce2;
+            --paper: #fff;
+            --wash: #f3f5f7;
+        }
+
+        * { box-sizing: border-box; }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @page cover {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @page content {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        html, body { margin: 0; padding: 0; }
+        body {
+            color: var(--ink);
+            background: #e8ebef;
+            font-family: Arial, "Segoe UI", sans-serif;
+            font-size: 10pt;
+            line-height: 1.48;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .cover {
+            page: cover;
+            width: 210mm;
+            height: 297mm;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: var(--navy);
+            break-after: page;
+        }
+
+        .cover img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .page {
+            page: content;
+            position: relative;
+            min-height: 297mm;
+            padding: 14mm 16mm 18mm;
+            background: var(--paper);
+            break-after: page;
+        }
+
+        .page:last-child { break-after: auto; }
+        .page-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8mm;
+            padding-bottom: 3mm;
+            border-bottom: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 8pt;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .brand { color: var(--navy); }
+        .edition { color: var(--gold); }
+        .eyebrow {
+            margin: 0 0 2mm;
+            color: #947323;
+            font-size: 8pt;
+            font-weight: 800;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3, p { margin-top: 0; }
+        h1 {
+            margin-bottom: 3mm;
+            color: var(--navy);
+            font-size: 26pt;
+            line-height: 1.08;
+            letter-spacing: -.03em;
+        }
+
+        h2 {
+            margin: 6mm 0 2mm;
+            color: var(--navy);
+            font-size: 14pt;
+            line-height: 1.2;
+        }
+
+        h3 {
+            margin: 0 0 2mm;
+            color: var(--navy);
+            font-size: 10.5pt;
+        }
+
+        p { margin-bottom: 3mm; }
+        .lead {
+            max-width: 165mm;
+            margin-bottom: 6mm;
+            color: var(--muted);
+            font-size: 11pt;
+            line-height: 1.55;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 3mm;
+            margin: 3mm 0 5mm;
+        }
+
+        .card {
+            padding: 4mm;
+            border: 1px solid var(--line);
+            border-radius: 3mm;
+            background: #fff;
+            break-inside: avoid;
+        }
+
+        .card.gold {
+            border-color: #e4d3a6;
+            background: #fbf7e9;
+        }
+
+        .card.navy {
+            color: #f5f6f7;
+            border-color: var(--navy);
+            background: var(--navy);
+        }
+
+        .card.navy h3 { color: var(--gold-light); }
+        .card p:last-child, .card ul:last-child, .card ol:last-child { margin-bottom: 0; }
+
+        ul, ol {
+            margin: 1.5mm 0 3mm;
+            padding-left: 5mm;
+        }
+
+        li { margin: 0 0 1.5mm; }
+        li::marker { color: var(--gold); }
+        .steps { padding-left: 6mm; }
+        .steps li { padding-left: 1mm; }
+
+        .tag {
+            display: inline-block;
+            padding: .5mm 1.8mm;
+            border: 1px solid #d5c28d;
+            border-radius: 1.5mm;
+            color: #604d1c;
+            background: #fbf4da;
+            font-size: 8.5pt;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: 28mm 1fr;
+            gap: 2mm 3mm;
+            margin: 3mm 0;
+        }
+
+        .toolbar dt {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .toolbar dd {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .note {
+            margin: 4mm 0;
+            padding: 3.5mm 4mm;
+            border-left: 3px solid var(--gold);
+            background: var(--wash);
+            break-inside: avoid;
+        }
+
+        .note strong { color: var(--navy); }
+        .table {
+            width: 100%;
+            margin: 3mm 0 4mm;
+            border-collapse: collapse;
+            font-size: 9pt;
+        }
+
+        .table th, .table td {
+            padding: 2mm 2.5mm;
+            border: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .table th {
+            color: #fff;
+            background: var(--navy);
+        }
+
+        .table tr:nth-child(even) td { background: #f6f7f8; }
+        .flow {
+            display: flex;
+            align-items: stretch;
+            gap: 2mm;
+            margin: 4mm 0;
+        }
+
+        .flow span {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            min-height: 16mm;
+            padding: 2mm;
+            border: 1px solid var(--line);
+            border-radius: 2mm;
+            background: var(--wash);
+            color: var(--navy);
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .flow b { align-self: center; color: var(--gold); }
+        .small { color: var(--muted); font-size: 8.5pt; }
+        .footer {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            padding-top: 2mm;
+            border-top: 1px solid var(--line);
+            color: #708093;
+            font-size: 8pt;
+        }
+
+        .cover-note { display: none; }
+
+        @media screen {
+            .page {
+                width: 210mm;
+                min-height: 267mm;
+                margin: 8mm auto;
+                padding: 14mm 16mm 18mm;
+                box-shadow: 0 2mm 8mm #14233824;
+            }
+
+            .cover { margin: 8mm auto 0; }
+        }
+
+        @media print {
+            body { background: #fff; }
+            .page { min-height: 297mm; }
+        }
+    </style>
+</head>
+<body>
+    <section class="cover" aria-label="Sampul manual Partads">
+        <img src="cover manualbook.jpg" alt="Sampul Manual Book Partads">
+    </section>
+
+    <main>
+        <section class="page">
+            <header class="page-head"><span class="brand">PARTADS · PANDUAN PENGGUNA</span><span class="edition">Edisi 2026</span></header>
+            <p class="eyebrow">Selamat datang</p>
+            <h1>Mulai dari sini</h1>
+            <p class="lead">Partads membantu Anda menyusun partitur angka untuk Angklung dan instrumen pengiring, mendengarkan hasilnya, lalu membagikan partitur atau audionya.</p>
+
+            <div class="grid">
+                <article class="card gold">
+                    <h3>Alur kerja singkat</h3>
+                    <ol class="steps">
+                        <li>Buka Partads, lalu pilih <strong>Buat Proyek Baru</strong> atau buka proyek tersimpan.</li>
+                        <li>Atur judul, nada dasar <em>Do</em>, tempo, dan birama.</li>
+                        <li>Pilih track Angklung, klik ketukan, lalu masukkan notasi.</li>
+                        <li>Tambahkan harmoni atau bass, kemudian tekan <strong>Play</strong> untuk memeriksa hasil.</li>
+                        <li>Simpan proyek dan ekspor format yang diperlukan.</li>
+                    </ol>
+                </article>
+                <article class="card">
+                    <h3>Isi panduan</h3>
+                    <ol>
+                        <li>Mengenal ruang kerja</li>
+                        <li>Menulis notasi Angklung</li>
+                        <li>Ritme dan tanda khusus</li>
+                        <li>Accomp, Co Accomp, dan Contra Bass</li>
+                        <li>Birama, pengulangan, dan navigasi</li>
+                        <li>Pemutaran, preview, dan pintasan</li>
+                        <li>Menyimpan, ekspor, dan impor MIDI</li>
+                        <li>Pemecahan masalah</li>
+                    </ol>
+                </article>
+            </div>
+
+            <div class="note"><strong>Penting:</strong> Proyek disimpan secara lokal pada aplikasi atau browser yang digunakan. Penyimpanan tidak otomatis tersinkron ke perangkat lain atau ke cloud. Simpan secara berkala.</div>
+            <p class="small">Tampilan dapat sedikit berbeda menurut ukuran layar, sistem operasi, dan versi Partads. Nama tombol dalam panduan mengikuti antarmuka aplikasi.</p>
+            <footer class="footer"><span>Partads · Aplikasi Partitur Angklung</span><span>01</span></footer>
+        </section>
+
+        <section class="page">
+            <header class="page-head"><span class="brand">01 · ORIENTASI</span><span class="edition">Kenali ruang kerja</span></header>
+            <p class="eyebrow">Editor Partads</p>
+            <h1>Kenali ruang kerja</h1>
+            <p class="lead">Editor terdiri dari toolbar di bagian atas, daftar track di kiri, lembar partitur di tengah, dan keypad notasi di kanan.</p>
+
+            <table class="table">
+                <thead><tr><th>Bagian</th><th>Fungsi</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Toolbar atas</strong></td><td>Kembali, kembali ke awal, Play/Stop, metronom, Undo/Redo, pengaturan lagu, simpan, PDF, MIDI, impor MIDI, WAV, dan Preview.</td></tr>
+                    <tr><td><strong>Panel track kiri</strong></td><td>Memilih track, mengatur volume atau mute, menambah/menghapus track Angklung, dan membuka <em>Cara Penulisan</em>.</td></tr>
+                    <tr><td><strong>Lembar partitur</strong></td><td>Menampilkan birama, ketukan, notasi, dan tanda musik. Klik sel ketukan untuk memilih posisi; klik garis birama untuk membuka menunya.</td></tr>
+                    <tr><td><strong>Keypad kanan</strong></td><td>Memasukkan angka, tanda oktaf, pecahan ketukan, artikulasi, fermata, akor pengiring, dan notasi bass.</td></tr>
+                    <tr><td><strong>Zoom / Preview</strong></td><td>Zoom mengatur kepadatan tampilan. Preview menampilkan partitur untuk diperiksa sebelum dicetak atau diekspor.</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Atur informasi lagu</h2>
+            <p>Pilih ikon <strong>Pengaturan Lagu</strong> di toolbar atau klik judul/nada dasar di lembar partitur. Isi judul, arranger, subjudul, nada dasar <em>Do</em>, tempo dalam BPM, dan birama.</p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Nada dasar (Do)</h3>
+                    <p>Menentukan acuan solmisasi dan harmoni. Perubahan nada dasar memengaruhi pemetaan nada pada track terkait.</p>
+                </article>
+                <article class="card">
+                    <h3>Tempo (BPM)</h3>
+                    <p>Mengatur kecepatan pemutaran. Dengarkan dengan metronom untuk memeriksa apakah tempo sesuai.</p>
+                </article>
+            </div>
+            <div class="note"><strong>Birama berubah di tengah lagu?</strong> Klik garis birama pada bar yang dituju, pilih <strong>Ubah Birama Mulai Bar Ini</strong>, lalu pilih sukatnya.</div>
+            <footer class="footer"><span>Partads · Manual Book</span><span>02</span></footer>
+        </section>
+
+        <section class="page">
+            <header class="page-head"><span class="brand">02 · NOTASI</span><span class="edition">Menulis nada</span></header>
+            <p class="eyebrow">Track Angklung</p>
+            <h1>Menulis notasi angka</h1>
+            <p class="lead">Pilih track Angklung, pilih ketukan pada partitur, lalu masukkan angka melalui keypad layar atau keyboard komputer.</p>
+
+            <div class="flow"><span>1. Pilih track</span><b>›</b><span>2. Pilih ketukan</span><b>›</b><span>3. Masukkan nada</span><b>›</b><span>4. Lanjutkan</span></div>
+
+            <table class="table">
+                <thead><tr><th>Tombol</th><th>Arti / tindakan</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="tag">1–7</span></td><td>Memasukkan solmisasi Do–Si sesuai nada dasar lagu.</td></tr>
+                    <tr><td><span class="tag">0</span></td><td>Memasukkan tanda diam/istirahat pada posisi yang dipilih.</td></tr>
+                    <tr><td><span class="tag">•</span></td><td>Menambahkan titik perpanjangan pada nada yang dipilih.</td></tr>
+                    <tr><td><span class="tag">/</span> dan <span class="tag">\</span></td><td>Untuk Angklung/Bass: kres menaikkan dan mol menurunkan nada setengah laras. Pilih nada terlebih dahulu atau aktifkan tandanya sebelum mengetik.</td></tr>
+                    <tr><td><span class="tag">Tombol oktaf</span></td><td>Mengubah register nada. Titik di atas menaikkan oktaf; koma di bawah menurunkan oktaf. Tekan berulang untuk tingkat yang tersedia.</td></tr>
+                    <tr><td><span class="tag">✓</span> / Enter</td><td>Memindahkan kursor ke ketukan berikutnya.</td></tr>
+                    <tr><td><span class="tag">⌫</span> / Delete</td><td>Menghapus notasi pada ketukan atau rentang yang dipilih.</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Memilih dan mengubah notasi</h2>
+            <ul>
+                <li>Klik sel ketukan untuk memilih tempat memasukkan nada. Track aktif terlihat pada panel kiri.</li>
+                <li>Untuk mengubah not yang sudah ada, pilih not atau ketukannya lalu gunakan tanda yang sesuai.</li>
+                <li>Gunakan panah kiri/kanan untuk berpindah ketukan dan panah atas/bawah untuk berpindah track.</li>
+                <li>Undo/Redo di toolbar membatalkan atau mengulangi perubahan terakhir.</li>
+            </ul>
+
+            <div class="note"><strong>Perbedaan tanda “/”:</strong> Pada Angklung dan Bass, <span class="tag">/</span> berarti kres. Pada Accomp/Co Accomp, tanda itu dapat dipakai untuk memilih kualitas akor minor.</div>
+            <footer class="footer"><span>Partads · Manual Book</span><span>03</span></footer>
+        </section>
+
+        <section class="page">
+            <header class="page-head"><span class="brand">03 · RITME</span><span class="edition">Pecahan dan tanda khusus</span></header>
+            <p class="eyebrow">Nilai not dan ritme</p>
+            <h1>Mengatur ritme</h1>
+            <p class="lead">Gunakan ritme yang sesuai dengan lagu. Nilai pecahan menentukan jarak dan durasi not pada ketukan.</p>
+
+            <div class="grid">
+                <article class="card">
+                    <h3>Pecahan ketukan <span class="tag">xx</span></h3>
+                    <p>Tekan tombol untuk memilih pembagian ketukan yang tersedia sampai nilai <strong>1/4</strong>. Nilai pecahan biasa juga mencakup pembagian seperti dua not per ketukan dan triol biasa.</p>
+                </article>
+                <article class="card">
+                    <h3>Triol besar <span class="tag">RIT</span></h3>
+                    <p>Pilih <strong>3:2</strong> untuk menulis tiga not yang mengisi dua ketukan. Pada kisi delapan posisi, not jatuh pada posisi 1, 4, dan 6; garis ritmenya dipisahkan per ketukan.</p>
+                </article>
+                <article class="card">
+                    <h3>Ritme padat <span class="tag">6/8</span></h3>
+                    <p>Pilih 6 atau 8 not dalam satu ketukan dari menu tombol. Ini adalah pilihan jumlah not per ketukan, bukan pengaturan birama lagu.</p>
+                </article>
+                <article class="card">
+                    <h3>Fermata <span class="tag">𝄐</span></h3>
+                    <p>Pada Angklung 1, pilih not tertentu lalu tekan Fermata. Hanya not yang diberi tanda itu yang diperpanjang, sebesar nilai ritme aktif.</p>
+                </article>
+            </div>
+
+            <h2>Urutan memasukkan pecahan</h2>
+            <ol class="steps">
+                <li>Pilih track Angklung 1 dan ketukan yang ingin diisi.</li>
+                <li>Atur pembagian dengan <span class="tag">xx</span>, <span class="tag">RIT</span>, atau <span class="tag">6/8</span>.</li>
+                <li>Masukkan not-not pada posisi ritme yang diinginkan. Periksa jarak dan garis ritme pada lembar partitur.</li>
+                <li>Pilih ketukan berikutnya dan ulangi. Track lain mengikuti kerangka birama/ritme yang ditetapkan pada Angklung 1.</li>
+            </ol>
+
+            <div class="note"><strong>Fermata bukan perpanjangan seluruh ketukan.</strong> Tandanya melekat pada not terpilih saja. Bila ada beberapa not dalam satu ketukan, beri tanda hanya pada not yang memang harus ditahan.</div>
+            <p class="small">Jika pola ritme terlihat tidak sesuai, periksa track aktif dan nilai ritme sebelum memasukkan not. Perubahan ritme dapat memengaruhi posisi not berikutnya.</p>
+            <footer class="footer"><span>Partads · Manual Book</span><span>04</span></footer>
+        </section>
+
+        <section class="page">
+            <header class="page-head"><span class="brand">04 · INSTRUMEN</span><span class="edition">Harmoni dan track</span></header>
+            <p class="eyebrow">Pengiring</p>
+            <h1>Accomp, Co Accomp, dan Bass</h1>
+            <p class="lead">Partads menyediakan track Angklung, Accomp, Co Accomp, dan Contra Bass. Pilih track yang benar sebelum mengisi notasi.</p>
+
+            <div class="grid">
+                <article class="card">
+                    <h3>Accomp</h3>
+                    <p>Menulis akor pengiring. Pilih nada dasar akor dan kualitasnya pada keypad: Mayor, Minor, Maj7, atau 7. Angka 1–7 mengikuti nada dasar <em>Do</em>.</p>
+                </article>
+                <article class="card">
+                    <h3>Co Accomp</h3>
+                    <p>Track akor pengiring tambahan dengan register suara lebih tinggi. Isi notasinya secara terpisah dari Accomp.</p>
+                </article>
+                <article class="card">
+                    <h3>Contra Bass</h3>
+                    <p>Masukkan angka 1–7; Partads menerjemahkannya menjadi notasi huruf sesuai nada dasar. Tombol oktaf mengubah register.</p>
+                </article>
+                <article class="card">
+                    <h3>Track Angklung</h3>
+                    <p>Gunakan <span class="tag">+</span> untuk menambah dan <span class="tag">−</span> untuk menghapus track Angklung terakhir. Track dengan notasi meminta konfirmasi sebelum dihapus.</p>
+                </article>
+            </div>
+
+            <h2>Mengatur track</h2>
+            <ul>
+                <li>Klik nama track untuk menjadikannya aktif; track aktif menerima notasi yang Anda masukkan.</li>
+                <li>Gunakan kontrol volume untuk mengatur keras-lembutnya track dan tombol mute untuk membisukannya saat pemutaran.</li>
+                <li>Di desktop, seret pegangan track Angklung untuk mengubah urutan tampilnya.</li>
+                <li>Angklung 1 menjadi acuan struktur ritme. Lengkapi bagian pengiring pada posisi ketukan yang sesuai.</li>
+            </ul>
+
+            <div class="note"><strong>Minor di Accomp:</strong> pilih Minor pada daftar kualitas, atau gunakan <span class="tag">/</span> sebelum angka saat mengetik dengan keyboard. Pastikan fokus berada di track Accomp/Co Accomp, bukan track Angklung.</div>
+            <footer class="footer"><span>Partads · Manual Book</span><span>05</span></footer>
+        </section>
+
+        <section class="page">
+            <header class="page-head"><span class="brand">05 · STRUKTUR LAGU</span><span class="edition">Birama dan navigasi</span></header>
+            <p class="eyebrow">Mengatur bagian lagu</p>
+            <h1>Bar, pengulangan, dan navigasi</h1>
+            <p class="lead">Klik garis birama di sisi kiri bar untuk membuka menu pengaturan struktur.</p>
+
+            <table class="table">
+                <thead><tr><th>Kontrol</th><th>Cara pakai</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Tambah/Hapus Bar</strong></td><td>Pilih bar, lalu gunakan <strong>+ Tambah Bar</strong> untuk menyisipkan bar sesudahnya atau <strong>Hapus Bar</strong> untuk menghapusnya.</td></tr>
+                    <tr><td><strong>Ubah Birama Mulai Bar Ini</strong></td><td>Memulai sukat baru pada bar terpilih. Bar-bar sesudahnya mengikuti birama baru sampai ada perubahan berikutnya.</td></tr>
+                    <tr><td><strong>||</strong></td><td>Memberi garis birama ganda sebagai penanda batas bagian.</td></tr>
+                    <tr><td><strong>||: dan :||</strong></td><td>Menandai awal dan akhir pengulangan. Pasangkan keduanya; bagian yang dibatasi dimainkan dua kali oleh semua track.</td></tr>
+                    <tr><td><strong>1. dan 2.</strong></td><td>Volta pertama dimainkan pada putaran awal; Volta kedua dimainkan pada putaran berikutnya.</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Tanda navigasi</h2>
+            <ul>
+                <li><strong>SEGNO</strong> adalah titik tujuan untuk perintah Dal Segno.</li>
+                <li><strong>TO CODA</strong> menandai titik lompatan ke <strong>CODA</strong>.</li>
+                <li><strong>D.C.</strong> kembali ke awal. <strong>D.C. al CODA</strong> kembali ke awal, lalu melompat dari TO CODA menuju CODA.</li>
+                <li><strong>DS. al FINE</strong> kembali ke SEGNO dan berhenti di FINE. <strong>DS. al CODA</strong> kembali ke SEGNO lalu melompat ke CODA.</li>
+            </ul>
+
+            <div class="note"><strong>Supaya pemutaran terbaca benar:</strong> pasang tanda yang berpasangan dan jangan membuat pengulangan bertingkat. Tanda yang tidak memiliki pasangan akan dilaporkan saat pemutaran.</div>
+            <footer class="footer"><span>Partads · Manual Book</span><span>06</span></footer>
+        </section>
+
+        <section class="page">
+            <header class="page-head"><span class="brand">06 · PEMUTARAN</span><span class="edition">Dengarkan dan periksa</span></header>
+            <p class="eyebrow">Playback dan tampilan</p>
+            <h1>Dengarkan partitur</h1>
+            <p class="lead">Sebelum membagikan hasil, putar lagu dan periksa keseimbangan track, ketepatan ritme, serta urutan pengulangan.</p>
+
+            <div class="grid">
+                <article class="card navy">
+                    <h3>Kontrol pemutaran</h3>
+                    <ul>
+                        <li><strong>Play / Stop</strong> atau tombol <span class="tag">Space</span>: mulai atau hentikan.</li>
+                        <li><strong>Kembali ke Awal</strong>: mengembalikan posisi pemutaran ke awal.</li>
+                        <li><strong>Metronom</strong> atau <span class="tag">M</span>: menyalakan/mematikan ketukan metronom.</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <h3>Preview</h3>
+                    <p>Tekan <strong>PREVIEW</strong> atau <span class="tag">P</span> untuk memeriksa tata letak partitur sebelum mencetak. Tekan lagi untuk kembali ke editor.</p>
+                </article>
+            </div>
+
+            <h2>Zoom dan jumlah bar</h2>
+            <p>Gunakan <strong>Zoom −</strong> dan <strong>Zoom +</strong> untuk menyesuaikan kepadatan tampilan. Saat zoom diperkecil, lebih banyak bar dapat ditampilkan per baris; pada tingkat zoom terendah, editor dan preview dapat menampilkan hingga <strong>8 bar per baris</strong>.</p>
+
+            <h2>Pintasan keyboard</h2>
+            <table class="table">
+                <thead><tr><th>Pintasan</th><th>Aksi</th><th>Pintasan</th><th>Aksi</th></tr></thead>
+                <tbody>
+                    <tr><td>0–7</td><td>Masukkan not/diam</td><td>Space</td><td>Play / Stop</td></tr>
+                    <tr><td>Enter</td><td>Ketukan berikutnya</td><td>← / →</td><td>Pindah ketukan</td></tr>
+                    <tr><td>↑ / ↓</td><td>Pindah track</td><td>M</td><td>Metronom</td></tr>
+                    <tr><td>Ctrl + Z / Y</td><td>Undo / Redo</td><td>Ctrl + S</td><td>Simpan proyek</td></tr>
+                    <tr><td>Ctrl + C / X / V</td><td>Salin / Potong / Tempel</td><td>P</td><td>Preview</td></tr>
+                    <tr><td>Delete / Backspace</td><td>Hapus pilihan</td><td>F1</td><td>Buka/tutup panduan</td></tr>
+                </tbody>
+            </table>
+            <p class="small">Pintasan Ctrl ditujukan untuk keyboard komputer. Pada iPad/tablet, gunakan tombol pada layar. Klik area editor terlebih dahulu agar pintasan editor mendapat fokus.</p>
+            <footer class="footer"><span>Partads · Manual Book</span><span>07</span></footer>
+        </section>
+
+        <section class="page">
+            <header class="page-head"><span class="brand">07 · SIMPAN & EKSPOR</span><span class="edition">Berbagi hasil</span></header>
+            <p class="eyebrow">Proyek dan format keluaran</p>
+            <h1>Simpan dan ekspor</h1>
+            <p class="lead">Penyimpanan proyek dan ekspor adalah dua hal berbeda. Simpan proyek untuk melanjutkan penyuntingan; ekspor PDF, MIDI, atau WAV untuk dicetak atau dibagikan.</p>
+
+            <div class="grid">
+                <article class="card">
+                    <h3>Simpan proyek</h3>
+                    <p>Tekan ikon Simpan atau <span class="tag">Ctrl + S</span>. Proyek muncul di daftar beranda pada aplikasi/browser dan perangkat yang sama. Proyek tidak otomatis berpindah ke perangkat lain.</p>
+                </article>
+                <article class="card">
+                    <h3>PDF</h3>
+                    <p>Tekan ikon PDF. Pada iPad/iOS, Partads membuat PDF lalu membuka menu berbagi; pilih <strong>Cetak</strong> atau <strong>Simpan ke File</strong>. Pada desktop/browser, gunakan dialog cetak dan pilih <strong>Simpan sebagai PDF</strong> jika tersedia.</p>
+                </article>
+                <article class="card">
+                    <h3>MIDI</h3>
+                    <p>Tekan <strong>MIDI</strong>, centang track yang ingin disertakan, lalu ekspor. MIDI berisi data not, bukan rekaman suara Partads.</p>
+                </article>
+                <article class="card">
+                    <h3>WAV</h3>
+                    <p>Tekan <strong>WAV</strong>, pilih track, lalu tunggu proses render selesai. Hasilnya audio stereo PCM 16-bit, 44,1 kHz.</p>
+                </article>
+            </div>
+
+            <h2>Tujuan file menurut perangkat</h2>
+            <ul>
+                <li><strong>iPad/iOS:</strong> ekspor MIDI/WAV menyimpan file ke Documents Partads lalu membuka menu berbagi. Periksa <strong>Files &gt; On My iPad &gt; Partads</strong> atau pilih tujuan lain dari menu berbagi.</li>
+                <li><strong>Windows/macOS/browser:</strong> ekspor MIDI/WAV menggunakan unduhan browser/aplikasi. Periksa folder Downloads atau lokasi unduhan yang dipilih.</li>
+                <li><strong>Android:</strong> tombol PDF membuka dialog cetak sistem; pilih <strong>Simpan sebagai PDF</strong> lalu tentukan lokasi. Ekspor MIDI/WAV membuka pemilih lokasi sistem; pilih folder dan nama file, lalu tekan Simpan.</li>
+            </ul>
+
+            <div class="note"><strong>Catatan Android:</strong> bila pemilih lokasi ditutup tanpa menyimpan, ekspor dibatalkan. Setelah memilih Simpan, buka folder yang dipilih untuk melihat file. Dialog bergantung pada penyedia dokumen dan versi Android; uji perangkat fisik tetap diperlukan.</div>
+            <div class="note"><strong>Track mute:</strong> track yang mute tetap tidak berbunyi pada hasil audio. Periksa pilihan track, mute, dan volume sebelum mengekspor.</div>
+            <footer class="footer"><span>Partads · Manual Book</span><span>08</span></footer>
+        </section>
+
+        <section class="page">
+            <header class="page-head"><span class="brand">08 · IMPOR & BANTUAN</span><span class="edition">Periksa hasil</span></header>
+            <p class="eyebrow">MIDI dan pemecahan masalah</p>
+            <h1>Impor MIDI dan bantuan</h1>
+            <p class="lead">Impor MIDI membuat proyek Partads baru dari berkas MIDI. Selalu periksa susunan hasil impor sebelum melanjutkan penyuntingan.</p>
+
+            <h2>Impor berkas MIDI</h2>
+            <ol class="steps">
+                <li>Simpan proyek yang sedang dikerjakan.</li>
+                <li>Tekan <strong>Impor MIDI</strong>, lalu pilih berkas <span class="tag">.mid</span> atau <span class="tag">.midi</span>.</li>
+                <li>Tinjau daftar perubahan/pemetaan yang ditampilkan dan konfirmasikan pembuatan proyek baru.</li>
+                <li>Periksa tempo, birama, nada, pembagian ritme, urutan track, dan hasil pemutaran. Rapikan bagian yang tidak cocok.</li>
+            </ol>
+            <div class="note"><strong>Perhatian:</strong> impor MIDI tidak selalu dapat mempertahankan semua fitur khusus dari program lain. Hasilnya adalah proyek baru, bukan salinan identik dari berkas sumber.</div>
+
+            <h2>Jika ada kendala</h2>
+            <table class="table">
+                <thead><tr><th>Gejala</th><th>Yang perlu diperiksa</th></tr></thead>
+                <tbody>
+                    <tr><td>Tidak ada suara</td><td>Tekan Play lagi setelah interaksi pertama, pastikan track tidak mute, volume tidak nol, dan track berisi not.</td></tr>
+                    <tr><td>Not masuk ke track yang salah</td><td>Pilih nama track yang benar pada panel kiri sebelum memasukkan notasi.</td></tr>
+                    <tr><td>Proyek tidak terlihat di perangkat lain</td><td>Proyek disimpan lokal, bukan tersinkron otomatis. Buka pada perangkat/browser tempat proyek dibuat.</td></tr>
+                    <tr><td>MIDI/WAV tidak ditemukan</td><td>Periksa folder yang dipilih pada dialog simpan Android, atau folder Downloads/menu berbagi pada platform lain.</td></tr>
+                    <tr><td>Hasil impor berbeda</td><td>Periksa perubahan yang dilaporkan, pemetaan track, nada dasar, tempo, birama, dan pembagian ritme.</td></tr>
+                    <tr><td>Bar terlihat terlalu rapat</td><td>Gunakan Zoom −; saat perlu melihat notasi lebih rinci, gunakan Zoom +.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="card gold">
+                <h3>Daftar periksa sebelum membagikan</h3>
+                <p>☐ Informasi lagu dan nada dasar benar &nbsp; ☐ Semua track diperiksa &nbsp; ☐ Mute/volume sesuai &nbsp; ☐ Pengulangan berpasangan &nbsp; ☐ Pemutaran didengar &nbsp; ☐ File hasil ekspor ditemukan dan dapat dibuka</p>
+            </div>
+
+            <p class="small" style="margin-top:5mm">Partads — Aplikasi Partitur Angklung Pa Daeng Soetigna<br>Created by Ardian Sumarwan &amp; Yan Ramadhan Gahinsah</p>
+            <footer class="footer"><span>Partads · Manual Book</span><span>09</span></footer>
+        </section>
+    </main>
+</body>
+</html>
