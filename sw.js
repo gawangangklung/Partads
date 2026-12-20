@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abimantra-v39';
+const CACHE_NAME = 'abimantra-v40';
 const ASSETS = [
   './',
   './index.html',
