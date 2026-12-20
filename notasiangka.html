@@ -2209,7 +2209,7 @@
                         <li><strong>Pecahan Ketukan:</strong> Tombol <span class="guide-badge">xx</span> memilih nilai sampai <span class="guide-badge">1/4</span>, termasuk triol biasa (3 nada dalam 1 ketukan). Tombol <span class="guide-badge">RIT</span> untuk 3 nada dalam 2 ketuk. Ritme 6 atau 8 nada per ketuk tersedia terpisah pada tombol <span class="guide-badge">6/8</span>.</li>
                         <li><strong>Fermata:</strong> Pada Angklung 1, tekan tombol <span class="guide-badge">𝄐</span> untuk menambah durasi nada yang dipilih sebesar satu nilai ritme aktif. Hanya nada bertanda yang diperpanjang; tandanya tampil di baris paling atas, di atas Accomp.</li>
                         <li><strong>Legato / ikatan nada:</strong> Tekan tombol <span class="guide-badge">Leg.</span> pada nada awal, tulis nada yang sama sampai nada tujuan, lalu tekan kembali untuk mengakhiri garis. Titik tetap memperpanjang nilai nada; hanya <span class="guide-badge">0</span> yang menghentikan bunyi.</li>
-                        <li><strong>Staccato:</strong> Nada bertanda <span class="guide-badge">^</span> dimainkan pendek tegas menggunakan sampel Gambang oktaf tinggi. Pada keyboard tekan <span class="guide-badge">^</span> atau <span class="guide-badge">Shift+6</span>.</li>
+                        <li><strong>Staccato:</strong> Nada Angklung bertanda <span class="guide-badge">^</span> dimainkan dengan dua pukulan Gambang, satu oktaf lebih tinggi dan berjarak 0,05 detik. Pada keyboard tekan <span class="guide-badge">^</span> atau <span class="guide-badge">Shift+6</span>.</li>
                         <li><strong>Urutan Track:</strong> Seret pegangan <span class="guide-badge">⋮⋮</span> pada track Angklung untuk memindahkan urutan posisinya di partitur.</li>
                     </ul>
                 </div>
@@ -5928,7 +5928,6 @@
                     } else if (slot.fermataExtension > 0) {
                         playDuration = hasContinuation ? tiedDuration : slot.slotDuration;
                     } else if (slot.staccato && sampler === 'angklung') {
-                        // MIDI needs a note-off; audio plays the complete sample instead.
                         playDuration = Math.min(0.10, slot.slotDuration * 0.98);
                     } else if (slot.staccato) {
                         playDuration = getArticulatedDuration(hasContinuation ? tiedDuration : baseDuration, slot.beat, true);
@@ -5958,6 +5957,9 @@
                         playDuration = Math.min(playDuration, restBoundaryDuration * 0.98);
                     }
 
+                    const staccatoAngklung = slot.staccato && sampler === 'angklung';
+                    if (staccatoAngklung) sampler = 'gambang';
+
                     if (sampler === 'gambang' && Array.isArray(notes)) {
                         const strumInterval = Math.min(0.02, playDuration * 0.06);
                         notes.forEach((note, noteIdx) => {
@@ -5967,11 +5969,22 @@
                         });
                     } else {
                         events.push({ track: tr, sampler, note: notes, time: slot.time,
-                            duration: playDuration, velocity: slot.velocity });
+                            duration: playDuration, velocity: slot.velocity, staccatoAngklung });
                     }
                 });
             });
             return { events, metronome, totalTime, barOrder, barStartTimes };
+        }
+
+        function buildAudioPlaybackEvents(events) {
+            return events.flatMap(event => {
+                if (!event.staccatoAngklung) return [event];
+                const note = Tone.Frequency(event.note).transpose(12).toNote();
+                return [
+                    { ...event, note },
+                    { ...event, note, time: event.time + 0.05, staccatoSecondHit: true }
+                ];
+            });
         }
 
         function clearPlaybackMarker() {
@@ -6042,6 +6055,7 @@
                 Tone.Transport.stop();
                 Tone.Transport.cancel();
                 if (synths.angklung) synths.angklung.releaseAll();
+                if (synths.gambang) synths.gambang.releaseAll();
                 if (angklungFallbackSynth) angklungFallbackSynth.releaseAll();
                 clearPlaybackMarker();
                 document.getElementById('playIcon').innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
@@ -6060,6 +6074,9 @@
 
                 const quarterSec = Tone.Time('4n').toSeconds();
                 const { events, metronome, totalTime } = buildPlaybackEvents(quarterSec);
+                const audioEvents = buildAudioPlaybackEvents(events);
+                const playbackEndTime = audioEvents.reduce((end, event) =>
+                    event.staccatoSecondHit ? Math.max(end, event.time + event.duration) : end, totalTime);
                 const startTime = getPlaybackStartTime(metronome, playbackStartBarIdx);
                 const metronomeEnabled = isMetronomeOn;
 
@@ -6092,7 +6109,7 @@
                         }, time);
                     }, click.time - startTime);
                 });
-                events.forEach(event => {
+                audioEvents.forEach(event => {
                     const end = event.time + event.duration;
                     if (end <= startTime) return;
                     const start = Math.max(startTime, event.time);
@@ -6111,7 +6128,7 @@
                     }, time);
                     Tone.Transport.stop();
                     document.getElementById('playIcon').innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
-                }, totalTime - startTime);
+                }, playbackEndTime - startTime);
 
                 document.getElementById('playIcon').innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
                 Tone.Transport.start();
@@ -6131,6 +6148,7 @@
             Tone.Transport.stop();
             Tone.Transport.cancel();
             if (synths.angklung) synths.angklung.releaseAll();
+            if (synths.gambang) synths.gambang.releaseAll();
             if (angklungFallbackSynth) angklungFallbackSynth.releaseAll();
             clearPlaybackMarker();
             playbackStartBarIdx = 0;
@@ -6395,7 +6413,8 @@
             const channelPrograms = new Map();
             const tracks = selectedTracks.map((track, index) => {
                 const trackEvents = events.filter(event => event.track === track);
-                const program = programs[trackEvents.some(event => event.sampler === 'gambang') ? 'gambang' : track.instrument];
+                const program = programs[track.instrument !== 'angklung' && trackEvents.some(event => event.sampler === 'gambang')
+                    ? 'gambang' : track.instrument];
                 if (program === undefined) throw new Error(`Instrumen ${track.name} tidak didukung MIDI.`);
                 let channel = channels[index];
                 if (channel === undefined) {
@@ -6609,7 +6628,7 @@
             const quarterSec = 60 / state.bpm;
             if (!Number.isFinite(quarterSec) || quarterSec <= 0) throw new Error('Tempo tidak valid.');
             const score = buildPlaybackEvents(quarterSec, selectedTracks);
-            const events = score.events.map(event => ({
+            const events = buildAudioPlaybackEvents(score.events).map(event => ({
                 ...event, velocity: getTrackVelocity(event.track, event.velocity)
             })).filter(event => event.velocity > 0);
             let duration = score.totalTime;
