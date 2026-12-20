@@ -7,12 +7,25 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#071326">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <script src="./partads-auth.js"></script>
     <link rel="stylesheet" href="./vendor/tailwind.css">
     <script src="./vendor/Tone.js"></script>
     <script src="./vendor/midi-parser.js"></script>
     <script src="./midi-import.js"></script>
     <link rel="stylesheet" href="./vendor/fonts.css">
     <style>
+        html.partads-web:not(.partads-authorized) body > * { visibility: hidden; }
+        html.partads-web:not(.partads-authorized) body::before {
+            content: 'Memeriksa izin akses...';
+            visibility: visible;
+            position: fixed;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            background: #071326;
+            z-index: 99999;
+        }
         * { box-sizing: border-box; user-select: none; }
         body {
             margin: 0;
