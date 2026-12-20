@@ -1,8 +1,9 @@
-const CACHE_NAME = 'abimantra-v36';
+const CACHE_NAME = 'abimantra-v39';
 const ASSETS = [
   './',
   './index.html',
   './notasiangka.html',
+  './partads-auth.js',
   './midi-import.js',
   './vendor/midi-parser.js',
   './manifest.json',
