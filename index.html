@@ -8,7 +8,9 @@
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script src="./partads-auth.js"></script>
     <style>
+        html.partads-web:not(.partads-authorized) main { display: none; }
         :root {
             color-scheme: dark;
             --navy-950: #071326;
@@ -203,6 +205,14 @@
             line-height: 1.6;
         }
         .status-message.error { color: #fecaca; border-color: rgba(248, 113, 113, 0.45); }
+        .auth-form { display: grid; gap: 12px; max-width: 380px; }
+        .auth-form[hidden] { display: none; }
+        .auth-form label { display: grid; gap: 6px; color: var(--text-muted); font-size: 0.8rem; }
+        .auth-form input {
+            width: 100%; padding: 10px 12px; border: 1px solid rgba(213, 177, 82, 0.35);
+            border-radius: 8px; color: var(--text-main); background: var(--navy-900); font: inherit;
+        }
+        .auth-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
         footer { max-width: 1040px; margin: 44px auto 0; color: #647a95; font-size: 0.68rem; }
         :focus-visible { outline: 2px solid var(--gold-300); outline-offset: 3px; }
         @media (max-width: 620px) {
@@ -235,6 +245,19 @@
         <span class="local-label"><span class="local-dot"></span>Disimpan di browser ini</span>
     </header>
 
+    <section id="authPanel" class="projects" style="max-width: 1040px; margin: 48px auto 0;" hidden aria-labelledby="authTitle">
+        <h2 id="authTitle">Akses Partads</h2>
+        <p id="authStatus" class="status-message" role="status">Memuat login...</p>
+        <form id="authForm" class="auth-form" hidden>
+            <label>Email <input id="authEmail" type="email" autocomplete="email" required></label>
+            <label>Kata sandi <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></label>
+            <div class="auth-buttons">
+                <button id="authLogin" class="small-button" type="submit">Masuk</button>
+                <button id="authRegister" class="small-button" type="button">Daftar akun baru</button>
+            </div>
+        </form>
+        <button id="authLogout" class="small-button" type="button" hidden>Keluar</button>
+    </section>
     <main>
         <section class="hero">
             <p class="eyebrow">Ruang kerja musik Anda</p>
